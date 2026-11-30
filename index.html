@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100625">
+
+<title>Freshers Party | Govt DAV College Koraput</title>
+
+<style>
+
+:root {
+    --bg: #100625;
+    --purple: #251044;
+    --lavender: #bd75ff;
+    --light: #e4c5ff;
+    --white: #fffaff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--white);
+    font-family: Georgia, serif;
+
+    background:
+    radial-gradient(circle at 50% 20%,
+    #32145a 0%,
+    #18092f 45%,
+    #0b041b 100%);
+
+    overflow-x: hidden;
+}
+
+/* Background Glow */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+    z-index: -1;
+}
+
+body::before {
+    background: #a64dff;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #7135c9;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* Main Layout */
+
+main {
+    width: min(900px, 92%);
+    margin: auto;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 35px 0;
+}
+
+.scene {
+    width: 100%;
+    text-align: center;
+}
+
+/* College Header */
+
+.college {
+    font-size: clamp(17px, 4vw, 28px);
+    font-weight: bold;
+    letter-spacing: .08em;
+    margin-bottom: 15px;
+}
+
+.department {
+    font: 600 13px Arial, sans-serif;
+    letter-spacing: .3em;
+    color: var(--lavender);
+    text-transform: uppercase;
+    margin: 18px 0;
+}
+
+.line {
+    width: 65%;
+    height: 1px;
+    margin: 15px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--lavender),
+        transparent
+    );
+}
+
+
+
+/* Main Heading */
+
+h1 {
+    font-size: clamp(45px, 9vw, 85px);
+    font-style: italic;
+    margin: 25px 0 15px;
+
+    color: var(--white);
+
+    text-shadow: 0 0 25px #bd75ff55;
+}
+
+.sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #e9dafa;
+    max-width: 550px;
+    margin: auto;
+}
+
+/* Gift Animation */
+
+.gift-wrap {
+    height: 260px;
+    display: grid;
+    place-items: center;
+    perspective: 800px;
+}
+
+.gift {
+    position: relative;
+    width: 145px;
+    height: 120px;
+    cursor: pointer;
+
+    filter: drop-shadow(0 15px 25px #0009);
+
+    animation: floating 2.5s infinite ease-in-out;
+}
+
+.box {
+    position: absolute;
+    bottom: 0;
+    width: 145px;
+    height: 90px;
+
+    border: 1px solid #d9aaff;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        120deg,
+        #54208c,
+        #a34cdb,
+        #512080
+    );
+}
+
+.box::before {
+    content: "";
+    position: absolute;
+    left: 62px;
+    width: 20px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #d5a2ff,
+        #f4e5ff,
+        #bb75ed
+    );
+}
+
+.lid {
+    position: absolute;
+    top: 20px;
+    left: -9px;
+
+    width: 163px;
+    height: 28px;
+
+    border-radius: 7px;
+
+    background: linear-gradient(
+        110deg,
+        #8d3acb,
+        #d18aff,
+        #8134b9
+    );
+
+    border: 1px solid #e8caff;
+
+    transform-origin: 12px 25px;
+
+    transition: transform .8s ease;
+}
+
+.bow {
+    position: absolute;
+    top: -8px;
+    left: 57px;
+
+    width: 32px;
+    height: 25px;
+
+    border: 7px solid #e4c5ff;
+    border-radius: 50%;
+}
+
+.bow::after {
+    content: "";
+    position: absolute;
+
+    width: 32px;
+    height: 25px;
+
+    border: 7px solid #e4c5ff;
+    border-radius: 50%;
+
+    left: 16px;
+    top: -7px;
+}
+
+.gift.open .lid {
+    transform: translate(-20px, -70px) rotate(-30deg);
+}
+
+.hint {
+    font: 12px Arial, sans-serif;
+    color: var(--light);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+/* Invitation Card */
+.card {
+    display: none;
+    width: min(420px, 90%);
+    margin: 20px auto;
+    perspective: 1000px;
+}
+
+.card.show {
+    display: block;
+    animation: unfold 1.2s ease forwards;
+}
+
+.invitation-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 15px 50px #0009;
+}
+
+@keyframes unfold {
+    from {
+        opacity: 0;
+        transform: rotateX(-75deg) scaleY(.7);
+        transform-origin: top;
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateX(0) scaleY(1);
+    }
+}
+
+
+
+
+
+
+/* Footer Text */
+
+.closing {
+    font-size: clamp(24px, 5vw, 38px);
+    font-style: italic;
+    color: var(--light);
+    margin: 40px 0 15px;
+}
+
+/* Button */
+
+button {
+    border: 1px solid #e3c1ff;
+    border-radius: 50px;
+
+    padding: 14px 28px;
+
+    background: linear-gradient(
+        100deg,
+        #a64bdf,
+        #d49aff
+    );
+
+    color: #190829;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    margin-top: 20px;
+
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #bd75ff88;
+}
+
+/* Footer */
+
+footer {
+    font: 11px Arial, sans-serif;
+    color: #bca5d6;
+    margin-top: 30px;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 8px;
+    height: 12px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+}
+
+/* Animations */
+
+@keyframes floating {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:520px) {
+
+    .gift-wrap {
+        height: 220px;
+    }
+
+    .details {
+        gap: 9px;
+    }
+
+    .detail {
+        flex: 1 1 100%;
+    }
+
+    .department {
+        font-size: 10px;
+    }
+
+    .sub {
+        font-size: 14px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<section class="scene">
+
+    <div class="college">
+        GOVT DAV COLLEGE, KORAPUT
+    </div>
+
+    <div class="line"></div>
+
+    <div class="department">
+        DEPARTMENT OF COMPUTER SCIENCE
+    </div>
+
+    <div class="line"></div>
+
+   
+    <h1>You're Invited!</h1>
+
+    <p class="sub">
+        Something special is waiting for you.<br>
+        Tap the gift to unwrap the surprise and
+        discover the celebration.
+    </p>
+
+    <!-- Gift -->
+
+    <div class="gift-wrap" id="giftWrap">
+
+        <div class="gift" id="gift"
+        role="button"
+        tabindex="0"
+        aria-label="Open invitation">
+
+            <div class="box"></div>
+            <div class="lid"></div>
+            <div class="bow"></div>
+
+        </div>
+
+    </div>
+
+    <div class="hint" id="hint">
+        ✦ TAP THE GIFT TO REVEAL YOUR INVITATION ✦
+    </div>
+
+    <!-- Invitation -->
+
+    <article class="card" id="invite">
+        <img src="D:\Freshers’ party invitation.png"
+         alt="Freshers Party Invitation"
+         class="invitation-img">
+    </article>
+
+    <footer>
+        Made with excitement • See you on the dance floor!
+    </footer>
+
+</section>
+
+</main>
+
+<script>
+
+const gift = document.getElementById("gift");
+
+let opened = false;
+
+function openInvite() {
+
+    if (opened) return;
+
+    opened = true;
+
+    gift.classList.add("open");
+
+    document.getElementById("hint").textContent =
+    "✦ SURPRISE REVEALED! ✦";
+
+    setTimeout(() => {
+
+        document.getElementById("giftWrap").style.display = "none";
+
+        document.getElementById("invite").classList.add("show");
+
+        confetti();
+
+        document.getElementById("invite").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 650);
+
+}
+
+gift.addEventListener("click", openInvite);
+
+gift.addEventListener("keydown", e => {
+
+    if (e.key === "Enter" || e.key === " ") {
+
+        e.preventDefault();
+        openInvite();
+
+    }
+
+});
+
+/* Confetti */
+
+function confetti() {
+
+    const colors = [
+        "#bd75ff",
+        "#e4c5ff",
+        "#ffffff",
+        "#9c4cdb",
+        "#d6aaff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("i");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+        colors[i % colors.length];
+
+        piece.style.animationDelay =
+        Math.random() * 0.8 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 4800);
+
+    }
+
+}
+
+/* Share Invitation */
+
+function shareInvite() {
+
+    const shareData = {
+
+        title: "Freshers Party Invitation",
+
+        text:
+        "You're invited to the Freshers Party!\n" +
+        "Govt DAV College, Koraput\n" +
+        "Department of Computer Science\n" +
+        "Date: 04 December 2026\n" +
+        "Time: 10 AM – 5 PM\n" +
+        "Venue: Old Science Block",
+
+        url: location.href
+
+    };
+
+    if (navigator.share) {
+
+        navigator.share(shareData).catch(() => {});
+
+    } else if (navigator.clipboard) {
+
+        navigator.clipboard.writeText(location.href)
+        .then(() => alert("Invitation link copied!"));
+
+    } else {
+
+        prompt("Copy invitation link:", location.href);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
